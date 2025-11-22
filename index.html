@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/output.css">
+    <link rel="stylesheet" href="css/utility.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Jardin | Fine Dining Experience</title>
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 py-4 shadow-sm">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="heading-font text-2xl font-bold text-gray-800">Le Jardin</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-700 hover:text-amber-700 transition">Home</a>
+                <a href="#" class="text-gray-700 hover:text-amber-700 transition">Menu</a>
+                <a href="#" class="text-gray-700 hover:text-amber-700 transition">Our Story</a>
+                <a href="#" class="text-gray-700 hover:text-amber-700 transition">Reservations</a>
+                <a href="#" class="text-gray-700 hover:text-amber-700 transition">Contact</a>
+            </div>
+            <button class="md:hidden text-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center text-white pt-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="heading-font text-5xl md:text-7xl font-bold mb-6">Le Jardin</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">An exquisite culinary journey in the heart of the city</p>
+            <button class="bg-amber-700 hover:bg-amber-800 text-white px-8 py-3 rounded-sm font-medium transition duration-300 transform hover:scale-105">
+                Reserve Your Table
+            </button>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <div class="bg-gray-200 h-96 w-full flex items-center justify-center text-gray-500">
+                        [Image: Chef preparing dish or restaurant interior]
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="heading-font text-4xl font-bold text-gray-800 mb-6">Our Passion, Your Plate</h2>
+                    <p class="text-gray-600 mb-6">
+                        At Le Jardin, we believe dining is an art form. Our chef, [Chef Name], brings over [X] years of international experience to create dishes that celebrate seasonal ingredients and culinary innovation.
+                    </p>
+                    <p class="text-gray-600 mb-8">
+                        We source our ingredients from local farmers and trusted suppliers, ensuring every dish tells a story of quality, sustainability, and flavor.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-amber-700 font-bold">L</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Local Ingredients</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-amber-700 font-bold">S</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Seasonal Menu</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-amber-700 font-bold">C</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Culinary Excellence</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culinary Experience -->
+    <section class="py-20 bg-amber-50">
+        <div class="container mx-auto px-6">
+            <h2 class="heading-font text-4xl font-bold text-center text-gray-800 mb-4">The Culinary Experience</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Discover our carefully crafted dishes that blend traditional techniques with modern creativity.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Dish 1 -->
+                <div class="bg-white rounded-sm shadow-sm overflow-hidden">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center text-gray-500">
+                        [Image: Signature Dish 1]
+                    </div>
+                    <div class="p-6">
+                        <h3 class="heading-font text-xl font-semibold text-gray-800 mb-2">Duck Confit</h3>
+                        <p class="text-gray-600 text-sm mb-4">Slow-cooked duck leg with seasonal vegetables and red wine reduction.</p>
+                        <span class="text-amber-700 font-medium">$32</span>
+                    </div>
+                </div>
+                
+                <!-- Dish 2 -->
+                <div class="bg-white rounded-sm shadow-sm overflow-hidden">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center text-gray-500">
+                        [Image: Signature Dish 2]
+                    </div>
+                    <div class="p-6">
+                        <h3 class="heading-font text-xl font-semibold text-gray-800 mb-2">Truffle Risotto</h3>
+                        <p class="text-gray-600 text-sm mb-4">Arborio rice with black truffle, parmesan, and wild mushrooms.</p>
+                        <span class="text-amber-700 font-medium">$28</span>
+                    </div>
+                </div>
+                
+                <!-- Dish 3 -->
+                <div class="bg-white rounded-sm shadow-sm overflow-hidden">
+                    <div class="h-64 bg-gray-200 flex items-center justify-center text-gray-500">
+                        [Image: Signature Dish 3]
+                    </div>
+                    <div class="p-6">
+                        <h3 class="heading-font text-xl font-semibold text-gray-800 mb-2">Chocolate Soufflé</h3>
+                        <p class="text-gray-600 text-sm mb-4">Decadent chocolate soufflé with vanilla bean ice cream.</p>
+                        <span class="text-amber-700 font-medium">$14</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="border border-amber-700 text-amber-700 hover:bg-amber-700 hover:text-white px-8 py-3 rounded-sm font-medium transition duration-300">
+                    View Full Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ambiance Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="heading-font text-4xl font-bold text-center text-gray-800 mb-4">The Ambiance</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Step into an atmosphere of refined elegance and intimate dining.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-200 h-80 flex items-center justify-center text-gray-500">
+                    [Image: Main Dining Area]
+                </div>
+                <div class="bg-gray-200 h-80 flex items-center justify-center text-gray-500">
+                    [Image: Private Dining Room]
+                </div>
+                <div class="bg-gray-200 h-80 flex items-center justify-center text-gray-500">
+                    [Image: Bar/Lounge Area]
+                </div>
+                <div class="bg-gray-200 h-80 flex items-center justify-center text-gray-500">
+                    [Image: Chef's Table/Kitchen View]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservations -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="heading-font text-4xl font-bold text-center text-gray-800 mb-4">Make a Reservation</h2>
+            <p class="text-gray-600 text-center mb-12">Secure your table for an unforgettable dining experience.</p>
+            
+            <div class="bg-white p-8 rounded-sm shadow-sm">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Full Name</label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Your name">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Email Address</label>
+                        <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Your email">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Date</label>
+                        <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Time</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option>6:00 PM</option>
+                            <option>6:30 PM</option>
+                            <option>7:00 PM</option>
+                            <option>7:30 PM</option>
+                            <option>8:00 PM</option>
+                            <option>8:30 PM</option>
+                            <option>9:00 PM</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Party Size</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option>1 person</option>
+                            <option>2 people</option>
+                            <option>3 people</option>
+                            <option>4 people</option>
+                            <option>5 people</option>
+                            <option>6 people</option>
+                            <option>7+ people (please specify in notes)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Your phone number">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-gray-700 mb-2">Special Requests</label>
+                        <textarea class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500" rows="4" placeholder="Any dietary restrictions or special occasions?"></textarea>
+                    </div>
+                    <div class="md:col-span-2 text-center">
+                        <button type="submit" class="bg-amber-700 hover:bg-amber-800 text-white px-10 py-3 rounded-sm font-medium transition duration-300">
+                            Reserve Your Table
+                        </button>
+                        <p class="text-gray-500 text-sm mt-4">We will confirm your reservation via phone or email within 2 hours.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="heading-font text-2xl font-bold mb-4">Le Jardin</h3>
+                    <p class="text-gray-400">An exquisite culinary journey in the heart of the city.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <p class="text-gray-400 mb-2">123 Gourmet Avenue</p>
+                    <p class="text-gray-400 mb-2">New York, NY 10001</p>
+                    <p class="text-gray-400 mb-2">(123) 456-7890</p>
+                    <p class="text-gray-400">info@lejardin.com</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Hours</h4>
+                    <p class="text-gray-400 mb-2">Monday - Thursday: 5:00 PM - 10:00 PM</p>
+                    <p class="text-gray-400 mb-2">Friday - Saturday: 5:00 PM - 11:00 PM</p>
+                    <p class="text-gray-400">Sunday: 5:00 PM - 9:00 PM</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">Instagram</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">Facebook</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Le Jardin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
