@@ -1,4 +1,4 @@
-// Mobile menu toggle with improved handling
+// Mobile menu toggle
 document.addEventListener('DOMContentLoaded', function() {
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
             mobileMenu.classList.toggle('hidden');
         });
 
-        // Close mobile menu when clicking outside or on a link
+        // Close mobile menu when clicking outside
         document.addEventListener('click', function(event) {
             if (!mobileMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
                 mobileMenu.classList.add('hidden');
@@ -22,12 +22,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 mobileMenu.classList.add('hidden');
             });
         });
-    }
-
-    // Handle reservation form submission
-    const reservationForm = document.getElementById('reservationForm');
-    if (reservationForm) {
-        reservationForm.addEventListener('submit', handleReservation);
     }
 
     // Close modal when clicking outside
@@ -56,111 +50,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
-
-    // Load reservations for admin (if on admin page)
-    if (window.location.pathname.includes('admin.html')) {
-        checkAdminAuth();
-    }
 });
 
-// Enhanced reservation handling
-function handleReservation(e) {
-    e.preventDefault();
-    
-    const form = e.target;
-    const formData = new FormData(form);
-    const name = formData.get('name') || document.getElementById('name').value;
-    const email = formData.get('email') || document.getElementById('email').value;
-    const date = formData.get('date') || document.getElementById('date').value;
-    const time = formData.get('time') || document.getElementById('time').value;
-    const partySize = formData.get('partySize') || document.getElementById('partySize').value;
-    const phone = formData.get('phone') || document.getElementById('phone').value;
-    const specialRequests = formData.get('specialRequests') || document.getElementById('specialRequests').value;
-    
-    // Basic validation
-    if (!name || !email || !date || !time || !partySize || !phone) {
-        showMessage('Please fill in all required fields.', 'error');
-        return;
-    }
-    
-    // Create reservation object
-    const reservation = {
-        id: Date.now(),
-        name,
-        email,
-        date,
-        time,
-        partySize,
-        phone,
-        specialRequests,
-        status: 'pending',
-        createdAt: new Date().toISOString()
-    };
-    
-    // Save to localStorage
-    saveReservation(reservation);
-    
-    // Show success message
-    showMessage('Reservation submitted successfully! We will contact you soon.', 'success');
-    
-    // Reset form
-    form.reset();
-    
-    // Set default date to tomorrow
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const dateInput = document.getElementById('date');
-    if (dateInput) {
-        dateInput.value = tomorrow.toISOString().split('T')[0];
-    }
-}
-
-function saveReservation(reservation) {
-    try {
-        let reservations = JSON.parse(localStorage.getItem('reservations')) || [];
-        reservations.push(reservation);
-        localStorage.setItem('reservations', JSON.stringify(reservations));
-        console.log('Reservation saved:', reservation);
-    } catch (error) {
-        console.error('Error saving reservation:', error);
-    }
-}
-
-function showMessage(message, type = 'success') {
-    const messageDiv = document.getElementById('formMessage');
-    if (!messageDiv) return;
-    
-    messageDiv.textContent = message;
-    messageDiv.className = 'mt-4 p-4 rounded-lg text-center font-medium';
-    
-    if (type === 'success') {
-        messageDiv.classList.add('bg-green-100', 'text-green-700', 'border', 'border-green-200');
-    } else {
-        messageDiv.classList.add('bg-red-100', 'text-red-700', 'border', 'border-red-200');
-    }
-    
-    messageDiv.classList.remove('hidden');
-    
-    // Scroll to message
-    messageDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    
-    setTimeout(() => {
-        messageDiv.classList.add('hidden');
-    }, 5000);
-}
-
-// Enhanced navigation functions
-function scrollToReservations() {
-    const reservationsSection = document.getElementById('reservations');
-    if (reservationsSection) {
-        window.scrollTo({
-            top: reservationsSection.offsetTop - 80,
-            behavior: 'smooth'
-        });
-    }
-}
-
-// Enhanced full menu modal
+// Full menu modal
 function showFullMenu() {
     const menuModal = document.getElementById('menuModal');
     const menuContent = document.getElementById('menuContent');
@@ -216,33 +108,20 @@ function showFullMenu() {
     
     menuContent.innerHTML = html;
     menuModal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    document.body.style.overflow = 'hidden';
 }
 
 function closeMenuModal() {
     const menuModal = document.getElementById('menuModal');
     if (menuModal) {
         menuModal.classList.add('hidden');
-        document.body.style.overflow = 'auto'; // Restore scrolling
+        document.body.style.overflow = 'auto';
     }
 }
 
-// Keyboard support for modals
+// Keyboard support for modal
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
         closeMenuModal();
     }
-});
-
-// Add responsive form validation styling
-document.querySelectorAll('input, select, textarea').forEach(element => {
-    element.addEventListener('invalid', function(e) {
-        e.preventDefault();
-        this.classList.add('border-red-500');
-        showMessage('Please fill in all required fields correctly.', 'error');
-    });
-    
-    element.addEventListener('input', function() {
-        this.classList.remove('border-red-500');
-    });
 });
