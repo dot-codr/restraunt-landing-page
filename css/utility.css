@@ -1,15 +1,229 @@
-
-
-
-body {
-  font-family: "Inter", sans-serif;
-}
-.heading-font {
-  font-family: "Playfair Display", serif;
-}
+/* Custom utilities */
 .hero-bg {
-  background: linear-gradient(rgba(10, 26, 47, 0.7), rgba(10, 26, 47, 0.5)),
-    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230A1A2F"/></svg>');
-  background-size: cover;
-  background-position: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.heading-font {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom form styling */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .hero-bg {
+        background-attachment: scroll;
+    }
+    
+    .heading-font {
+        font-size: 2.5rem !important;
+    }
+}
+
+/* Animation for modal */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#menuModal > div,
+#detailsModal > div {
+    animation: fadeIn 0.3s ease-out;
+}/* Custom utilities */
+.heading-font {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* For fixed navbar */
+}
+
+/* Custom form styling */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+/* Responsive improvements */
+@media (max-width: 640px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    h1.heading-font {
+        font-size: 2.5rem !important;
+        line-height: 1.2;
+    }
+    
+    h2.heading-font {
+        font-size: 2rem !important;
+    }
+    
+    .text-lg {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Improve form spacing on mobile */
+    form.grid {
+        gap: 1rem;
+    }
+    
+    /* Better button sizing on mobile */
+    button {
+        min-height: 44px; /* Better touch target */
+    }
+    
+    /* Improve table responsiveness in admin */
+    table {
+        font-size: 0.875rem;
+    }
+    
+    table th, table td {
+        padding: 0.5rem;
+    }
+}
+
+/* Animation for modal */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+#menuModal > div,
+#detailsModal > div {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Mobile menu animation */
+#mobile-menu {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Improve hover effects for touch devices */
+@media (hover: hover) {
+    .hover\\:shadow-lg:hover {
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+}
+
+/* Better spacing for mobile */
+.py-16 {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+@media (max-width: 640px) {
+    .py-16 {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+}
+
+/* Improve button touch targets on mobile */
+@media (max-width: 768px) {
+    button, 
+    a.btn-like {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Prevent horizontal scroll */
+body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+/* Better image placeholders */
+.bg-gradient-to-r {
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Admin panel responsive fixes */
+@media (max-width: 1024px) {
+    .grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .grid-cols-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .md\\:grid-cols-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Make admin table scrollable on mobile */
+    .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Better modal on mobile */
+@media (max-width: 640px) {
+    #menuModal > div {
+        margin: 1rem;
+        max-height: calc(100vh - 2rem);
+    }
+}
+
+/* Improve text readability on mobile */
+@media (max-width: 768px) {
+    p, li, span, label {
+        line-height: 1.6;
+    }
+    
+    .text-sm {
+        font-size: 0.875rem;
+    }
 }

@@ -3,77 +3,133 @@
 <head>
     <link rel="stylesheet" href="css/output.css">
     <link rel="stylesheet" href="css/utility.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Le Jardin | Fine Dining Experience</title>
-     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body class="bg-gray-50">
     <!-- Navigation -->
     <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 py-4 shadow-sm">
-        <div class="container mx-auto px-6 flex justify-between items-center">
+        <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
             <div class="heading-font text-2xl font-bold text-gray-800">Le Jardin</div>
             <div class="hidden md:flex space-x-8">
-                <a href="#" class="text-gray-700 hover:text-amber-700 transition">Home</a>
-                <a href="#" class="text-gray-700 hover:text-amber-700 transition">Menu</a>
-                <a href="#" class="text-gray-700 hover:text-amber-700 transition">Our Story</a>
-                <a href="#" class="text-gray-700 hover:text-amber-700 transition">Reservations</a>
-                <a href="#" class="text-gray-700 hover:text-amber-700 transition">Contact</a>
+                <a href="#" class="text-gray-700 hover:text-amber-700 transition duration-300">Home</a>
+                <a href="#menu" class="text-gray-700 hover:text-amber-700 transition duration-300">Menu</a>
+                <a href="#story" class="text-gray-700 hover:text-amber-700 transition duration-300">Our Story</a>
+                <a href="#reservations" class="text-gray-700 hover:text-amber-700 transition duration-300">Reservations</a>
+                <a href="#contact" class="text-gray-700 hover:text-amber-700 transition duration-300">Contact</a>
             </div>
-            <button class="md:hidden text-gray-700">
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
             </button>
         </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+                <a href="#" class="text-gray-700 hover:text-amber-700 transition duration-300 py-2 border-b border-gray-100">Home</a>
+                <a href="#menu" class="text-gray-700 hover:text-amber-700 transition duration-300 py-2 border-b border-gray-100">Menu</a>
+                <a href="#story" class="text-gray-700 hover:text-amber-700 transition duration-300 py-2 border-b border-gray-100">Our Story</a>
+                <a href="#reservations" class="text-gray-700 hover:text-amber-700 transition duration-300 py-2 border-b border-gray-100">Reservations</a>
+                <a href="#contact" class="text-gray-700 hover:text-amber-700 transition duration-300 py-2">Contact</a>
+            </div>
+        </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero-bg min-h-screen flex items-center justify-center text-white pt-20">
-        <div class="container mx-auto px-6 text-center">
-            <h1 class="heading-font text-5xl md:text-7xl font-bold mb-6">Le Jardin</h1>
-            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">An exquisite culinary journey in the heart of the city</p>
-            <button class="bg-amber-700 hover:bg-amber-800 text-white px-8 py-3 rounded-sm font-medium transition duration-300 transform hover:scale-105">
-                Reserve Your Table
-            </button>
+    <section class="min-h-screen flex items-center justify-center pt-20 pb-10 md:pb-0">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-12">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h1 class="heading-font text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-6 text-gray-800">
+                        Le <span class="text-amber-700">Jardin</span>
+                    </h1>
+                    <p class="text-lg md:text-xl lg:text-2xl text-gray-600 mb-6 md:mb-8 max-w-2xl mx-auto lg:mx-0">
+                        An exquisite culinary journey in the heart of the city
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="scrollToReservations()" class="bg-amber-700 hover:bg-amber-800 text-white px-6 sm:px-8 py-3 rounded-sm font-medium transition duration-300 transform hover:scale-105 shadow-md">
+                            Reserve Your Table
+                        </button>
+                        <button onclick="showFullMenu()" class="border border-amber-700 text-amber-700 hover:bg-amber-50 px-6 sm:px-8 py-3 rounded-sm font-medium transition duration-300">
+                            View Our Menu
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 w-full">
+                    <div class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 md:p-8 shadow-xl overflow-hidden">
+                        <div class="aspect-square rounded-xl bg-gradient-to-r from-amber-200 to-amber-300 flex items-center justify-center relative overflow-hidden">
+                            <div class="text-center z-10">
+                                <i class="fas fa-utensils text-7xl md:text-8xl text-amber-700 opacity-20 mb-4"></i>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <i class="fas fa-leaf text-9xl md:text-10xl text-amber-600 opacity-10"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 grid grid-cols-3 gap-4">
+                            <div class="text-center bg-white p-3 rounded-lg shadow-sm">
+                                <i class="fas fa-star text-amber-600 text-xl mb-2"></i>
+                                <p class="text-sm font-medium text-gray-700">5-Star Dining</p>
+                            </div>
+                            <div class="text-center bg-white p-3 rounded-lg shadow-sm">
+                                <i class="fas fa-wine-glass-alt text-amber-600 text-xl mb-2"></i>
+                                <p class="text-sm font-medium text-gray-700">Fine Wines</p>
+                            </div>
+                            <div class="text-center bg-white p-3 rounded-lg shadow-sm">
+                                <i class="fas fa-users text-amber-600 text-xl mb-2"></i>
+                                <p class="text-sm font-medium text-gray-700">Private Events</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Story Section -->
-    <section class="py-20 bg-white">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
-                    <div class="bg-gray-200 h-96 w-full flex items-center justify-center text-gray-500">
-                        [Image: Chef preparing dish or restaurant interior]
+    <section id="story" class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-8 md:gap-12">
+                <div class="lg:w-1/2">
+                    <div class="bg-gradient-to-r from-amber-50 to-gray-50 rounded-2xl p-4 md:p-6 shadow-lg overflow-hidden">
+                        <div class="aspect-video rounded-xl bg-gradient-to-br from-amber-100 to-gray-100 flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-chef-hat text-6xl md:text-7xl text-amber-400 mb-4"></i>
+                                <p class="text-gray-500 italic">Our Chef in the Kitchen</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="md:w-1/2">
-                    <h2 class="heading-font text-4xl font-bold text-gray-800 mb-6">Our Passion, Your Plate</h2>
-                    <p class="text-gray-600 mb-6">
-                        At Le Jardin, we believe dining is an art form. Our chef, [Chef Name], brings over [X] years of international experience to create dishes that celebrate seasonal ingredients and culinary innovation.
+                <div class="lg:w-1/2">
+                    <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-800 mb-4 md:mb-6">Our Passion, Your Plate</h2>
+                    <p class="text-gray-600 mb-4 md:mb-6">
+                        At Le Jardin, we believe dining is an art form. Our chef, Chef Alexandre, brings over 15 years of international experience to create dishes that celebrate seasonal ingredients and culinary innovation.
                     </p>
-                    <p class="text-gray-600 mb-8">
+                    <p class="text-gray-600 mb-6 md:mb-8">
                         We source our ingredients from local farmers and trusted suppliers, ensuring every dish tells a story of quality, sustainability, and flavor.
                     </p>
-                    <div class="flex space-x-4">
-                        <div class="text-center">
-                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-2">
-                                <span class="text-amber-700 font-bold">L</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
+                        <div class="bg-amber-50 p-4 rounded-xl text-center">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-seedling text-amber-700"></i>
                             </div>
-                            <p class="text-sm text-gray-600">Local Ingredients</p>
+                            <p class="text-sm font-medium text-gray-700">Local Ingredients</p>
                         </div>
-                        <div class="text-center">
-                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-2">
-                                <span class="text-amber-700 font-bold">S</span>
+                        <div class="bg-amber-50 p-4 rounded-xl text-center">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-calendar-alt text-amber-700"></i>
                             </div>
-                            <p class="text-sm text-gray-600">Seasonal Menu</p>
+                            <p class="text-sm font-medium text-gray-700">Seasonal Menu</p>
                         </div>
-                        <div class="text-center">
-                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-2">
-                                <span class="text-amber-700 font-bold">C</span>
+                        <div class="bg-amber-50 p-4 rounded-xl text-center">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-award text-amber-700"></i>
                             </div>
-                            <p class="text-sm text-gray-600">Culinary Excellence</p>
+                            <p class="text-sm font-medium text-gray-700">Culinary Excellence</p>
                         </div>
                     </div>
                 </div>
@@ -82,51 +138,75 @@
     </section>
 
     <!-- Culinary Experience -->
-    <section class="py-20 bg-amber-50">
-        <div class="container mx-auto px-6">
-            <h2 class="heading-font text-4xl font-bold text-center text-gray-800 mb-4">The Culinary Experience</h2>
-            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Discover our carefully crafted dishes that blend traditional techniques with modern creativity.</p>
+    <section id="menu" class="py-16 md:py-20 bg-amber-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="heading-font text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">The Culinary Experience</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-8 md:mb-12">Discover our carefully crafted dishes that blend traditional techniques with modern creativity.</p>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 <!-- Dish 1 -->
-                <div class="bg-white rounded-sm shadow-sm overflow-hidden">
-                    <div class="h-64 bg-gray-200 flex items-center justify-center text-gray-500">
-                        [Image: Signature Dish 1]
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 md:h-64 bg-gradient-to-r from-amber-100 to-gray-100 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-drumstick-bite text-5xl md:text-6xl text-amber-400 mb-4"></i>
+                            <p class="text-gray-500 italic text-sm">Duck Confit</p>
+                        </div>
                     </div>
-                    <div class="p-6">
+                    <div class="p-5 md:p-6">
                         <h3 class="heading-font text-xl font-semibold text-gray-800 mb-2">Duck Confit</h3>
                         <p class="text-gray-600 text-sm mb-4">Slow-cooked duck leg with seasonal vegetables and red wine reduction.</p>
-                        <span class="text-amber-700 font-medium">$32</span>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-700 font-bold text-lg">$32</span>
+                            <button class="text-amber-700 hover:text-amber-800 text-sm font-medium">
+                                Add to Order →
+                            </button>
+                        </div>
                     </div>
                 </div>
                 
                 <!-- Dish 2 -->
-                <div class="bg-white rounded-sm shadow-sm overflow-hidden">
-                    <div class="h-64 bg-gray-200 flex items-center justify-center text-gray-500">
-                        [Image: Signature Dish 2]
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 md:h-64 bg-gradient-to-r from-amber-100 to-gray-100 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-bowl-rice text-5xl md:text-6xl text-amber-400 mb-4"></i>
+                            <p class="text-gray-500 italic text-sm">Truffle Risotto</p>
+                        </div>
                     </div>
-                    <div class="p-6">
+                    <div class="p-5 md:p-6">
                         <h3 class="heading-font text-xl font-semibold text-gray-800 mb-2">Truffle Risotto</h3>
                         <p class="text-gray-600 text-sm mb-4">Arborio rice with black truffle, parmesan, and wild mushrooms.</p>
-                        <span class="text-amber-700 font-medium">$28</span>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-700 font-bold text-lg">$28</span>
+                            <button class="text-amber-700 hover:text-amber-800 text-sm font-medium">
+                                Add to Order →
+                            </button>
+                        </div>
                     </div>
                 </div>
                 
                 <!-- Dish 3 -->
-                <div class="bg-white rounded-sm shadow-sm overflow-hidden">
-                    <div class="h-64 bg-gray-200 flex items-center justify-center text-gray-500">
-                        [Image: Signature Dish 3]
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 md:h-64 bg-gradient-to-r from-amber-100 to-gray-100 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-ice-cream text-5xl md:text-6xl text-amber-400 mb-4"></i>
+                            <p class="text-gray-500 italic text-sm">Chocolate Soufflé</p>
+                        </div>
                     </div>
-                    <div class="p-6">
+                    <div class="p-5 md:p-6">
                         <h3 class="heading-font text-xl font-semibold text-gray-800 mb-2">Chocolate Soufflé</h3>
                         <p class="text-gray-600 text-sm mb-4">Decadent chocolate soufflé with vanilla bean ice cream.</p>
-                        <span class="text-amber-700 font-medium">$14</span>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-700 font-bold text-lg">$14</span>
+                            <button class="text-amber-700 hover:text-amber-800 text-sm font-medium">
+                                Add to Order →
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
             
-            <div class="text-center mt-12">
-                <button class="border border-amber-700 text-amber-700 hover:bg-amber-700 hover:text-white px-8 py-3 rounded-sm font-medium transition duration-300">
+            <div class="text-center mt-10 md:mt-12">
+                <button onclick="showFullMenu()" class="border-2 border-amber-700 text-amber-700 hover:bg-amber-700 hover:text-white px-8 py-3 rounded-lg font-medium transition duration-300 shadow-sm">
                     View Full Menu
                 </button>
             </div>
@@ -134,51 +214,79 @@
     </section>
 
     <!-- Ambiance Section -->
-    <section class="py-20 bg-white">
-        <div class="container mx-auto px-6">
-            <h2 class="heading-font text-4xl font-bold text-center text-gray-800 mb-4">The Ambiance</h2>
-            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Step into an atmosphere of refined elegance and intimate dining.</p>
+    <section class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="heading-font text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">The Ambiance</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-8 md:mb-12">Step into an atmosphere of refined elegance and intimate dining.</p>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="bg-gray-200 h-80 flex items-center justify-center text-gray-500">
-                    [Image: Main Dining Area]
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <div class="bg-gradient-to-r from-amber-50 to-gray-50 rounded-xl p-4 shadow-sm">
+                    <div class="aspect-square rounded-lg bg-gradient-to-br from-amber-100 to-gray-100 flex items-center justify-center mb-4">
+                        <div class="text-center">
+                            <i class="fas fa-chair text-4xl md:text-5xl text-amber-400 mb-2"></i>
+                            <p class="text-gray-500 italic text-xs md:text-sm">Main Dining Area</p>
+                        </div>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 text-center">Main Dining</h4>
                 </div>
-                <div class="bg-gray-200 h-80 flex items-center justify-center text-gray-500">
-                    [Image: Private Dining Room]
+                
+                <div class="bg-gradient-to-r from-amber-50 to-gray-50 rounded-xl p-4 shadow-sm">
+                    <div class="aspect-square rounded-lg bg-gradient-to-br from-amber-100 to-gray-100 flex items-center justify-center mb-4">
+                        <div class="text-center">
+                            <i class="fas fa-door-closed text-4xl md:text-5xl text-amber-400 mb-2"></i>
+                            <p class="text-gray-500 italic text-xs md:text-sm">Private Room</p>
+                        </div>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 text-center">Private Dining</h4>
                 </div>
-                <div class="bg-gray-200 h-80 flex items-center justify-center text-gray-500">
-                    [Image: Bar/Lounge Area]
+                
+                <div class="bg-gradient-to-r from-amber-50 to-gray-50 rounded-xl p-4 shadow-sm">
+                    <div class="aspect-square rounded-lg bg-gradient-to-br from-amber-100 to-gray-100 flex items-center justify-center mb-4">
+                        <div class="text-center">
+                            <i class="fas fa-wine-glass-alt text-4xl md:text-5xl text-amber-400 mb-2"></i>
+                            <p class="text-gray-500 italic text-xs md:text-sm">Bar Area</p>
+                        </div>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 text-center">Bar & Lounge</h4>
                 </div>
-                <div class="bg-gray-200 h-80 flex items-center justify-center text-gray-500">
-                    [Image: Chef's Table/Kitchen View]
+                
+                <div class="bg-gradient-to-r from-amber-50 to-gray-50 rounded-xl p-4 shadow-sm">
+                    <div class="aspect-square rounded-lg bg-gradient-to-br from-amber-100 to-gray-100 flex items-center justify-center mb-4">
+                        <div class="text-center">
+                            <i class="fas fa-concierge-bell text-4xl md:text-5xl text-amber-400 mb-2"></i>
+                            <p class="text-gray-500 italic text-xs md:text-sm">Kitchen View</p>
+                        </div>
+                    </div>
+                    <h4 class="font-semibold text-gray-800 text-center">Chef's Table</h4>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Reservations -->
-    <section class="py-20 bg-gray-100">
-        <div class="container mx-auto px-6 max-w-4xl">
-            <h2 class="heading-font text-4xl font-bold text-center text-gray-800 mb-4">Make a Reservation</h2>
-            <p class="text-gray-600 text-center mb-12">Secure your table for an unforgettable dining experience.</p>
+    <section id="reservations" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6 max-w-4xl">
+            <h2 class="heading-font text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">Make a Reservation</h2>
+            <p class="text-gray-600 text-center mb-8 md:mb-12">Secure your table for an unforgettable dining experience.</p>
             
-            <div class="bg-white p-8 rounded-sm shadow-sm">
-                <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+                <form id="reservationForm" class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
                     <div>
-                        <label class="block text-gray-700 mb-2">Full Name</label>
-                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Your name">
+                        <label class="block text-gray-700 mb-2 text-sm md:text-base">Full Name *</label>
+                        <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Your name" required>
                     </div>
                     <div>
-                        <label class="block text-gray-700 mb-2">Email Address</label>
-                        <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Your email">
+                        <label class="block text-gray-700 mb-2 text-sm md:text-base">Email Address *</label>
+                        <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Your email" required>
                     </div>
                     <div>
-                        <label class="block text-gray-700 mb-2">Date</label>
-                        <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <label class="block text-gray-700 mb-2 text-sm md:text-base">Date *</label>
+                        <input type="date" id="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
                     </div>
                     <div>
-                        <label class="block text-gray-700 mb-2">Time</label>
-                        <select class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <label class="block text-gray-700 mb-2 text-sm md:text-base">Time *</label>
+                        <select id="time" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                            <option value="">Select time</option>
                             <option>6:00 PM</option>
                             <option>6:30 PM</option>
                             <option>7:00 PM</option>
@@ -189,30 +297,34 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-gray-700 mb-2">Party Size</label>
-                        <select class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <label class="block text-gray-700 mb-2 text-sm md:text-base">Party Size *</label>
+                        <select id="partySize" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                            <option value="">Select party size</option>
                             <option>1 person</option>
                             <option>2 people</option>
                             <option>3 people</option>
                             <option>4 people</option>
                             <option>5 people</option>
                             <option>6 people</option>
-                            <option>7+ people (please specify in notes)</option>
+                            <option>7+ people</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-gray-700 mb-2">Phone Number</label>
-                        <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Your phone number">
+                        <label class="block text-gray-700 mb-2 text-sm md:text-base">Phone Number *</label>
+                        <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Your phone number" required>
                     </div>
                     <div class="md:col-span-2">
-                        <label class="block text-gray-700 mb-2">Special Requests</label>
-                        <textarea class="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-amber-500" rows="4" placeholder="Any dietary restrictions or special occasions?"></textarea>
+                        <label class="block text-gray-700 mb-2 text-sm md:text-base">Special Requests</label>
+                        <textarea id="specialRequests" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" rows="3" placeholder="Any dietary restrictions or special occasions?"></textarea>
                     </div>
-                    <div class="md:col-span-2 text-center">
-                        <button type="submit" class="bg-amber-700 hover:bg-amber-800 text-white px-10 py-3 rounded-sm font-medium transition duration-300">
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white px-10 py-3 md:py-4 rounded-lg font-medium transition duration-300 shadow-md hover:shadow-lg">
                             Reserve Your Table
                         </button>
-                        <p class="text-gray-500 text-sm mt-4">We will confirm your reservation via phone or email within 2 hours.</p>
+                        <div id="formMessage" class="mt-4 hidden"></div>
+                        <p class="text-gray-500 text-sm md:text-base text-center mt-4">
+                            We will confirm your reservation via phone or email within 2 hours.
+                        </p>
                     </div>
                 </form>
             </div>
@@ -220,39 +332,85 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-12">
-        <div class="container mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer id="contact" class="bg-gray-800 text-white py-12 md:py-16">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
                 <div>
                     <h3 class="heading-font text-2xl font-bold mb-4">Le Jardin</h3>
-                    <p class="text-gray-400">An exquisite culinary journey in the heart of the city.</p>
+                    <p class="text-gray-400 text-sm md:text-base">An exquisite culinary journey in the heart of the city.</p>
                 </div>
                 <div>
                     <h4 class="text-lg font-semibold mb-4">Contact</h4>
-                    <p class="text-gray-400 mb-2">123 Gourmet Avenue</p>
-                    <p class="text-gray-400 mb-2">New York, NY 10001</p>
-                    <p class="text-gray-400 mb-2">(123) 456-7890</p>
-                    <p class="text-gray-400">info@lejardin.com</p>
+                    <p class="text-gray-400 mb-2 text-sm md:text-base">123 Gourmet Avenue</p>
+                    <p class="text-gray-400 mb-2 text-sm md:text-base">New York, NY 10001</p>
+                    <p class="text-gray-400 mb-2 text-sm md:text-base">(123) 456-7890</p>
+                    <p class="text-gray-400 text-sm md:text-base">info@lejardin.com</p>
                 </div>
                 <div>
                     <h4 class="text-lg font-semibold mb-4">Hours</h4>
-                    <p class="text-gray-400 mb-2">Monday - Thursday: 5:00 PM - 10:00 PM</p>
-                    <p class="text-gray-400 mb-2">Friday - Saturday: 5:00 PM - 11:00 PM</p>
-                    <p class="text-gray-400">Sunday: 5:00 PM - 9:00 PM</p>
+                    <p class="text-gray-400 mb-2 text-sm md:text-base">Mon-Thu: 5:00 PM - 10:00 PM</p>
+                    <p class="text-gray-400 mb-2 text-sm md:text-base">Fri-Sat: 5:00 PM - 11:00 PM</p>
+                    <p class="text-gray-400 text-sm md:text-base">Sunday: 5:00 PM - 9:00 PM</p>
                 </div>
                 <div>
                     <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
-                    <div class="flex space-x-4">
-                        <a href="#" class="text-gray-400 hover:text-white transition">Instagram</a>
-                        <a href="#" class="text-gray-400 hover:text-white transition">Facebook</a>
-                        <a href="#" class="text-gray-400 hover:text-white transition">Twitter</a>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                    <div class="pt-4 border-t border-gray-700">
+                        <a href="admin.html" class="text-amber-400 hover:text-amber-300 transition duration-300 text-sm md:text-base inline-flex items-center">
+                            <i class="fas fa-lock mr-2"></i>Admin Login
+                        </a>
                     </div>
                 </div>
             </div>
-            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
-                <p>&copy; 2023 Le Jardin. All rights reserved.</p>
+            <div class="border-t border-gray-700 mt-8 md:mt-12 pt-8 text-center text-gray-400">
+                <p class="text-sm md:text-base">&copy; <span id="currentYear"></span> Le Jardin. All rights reserved.</p>
             </div>
         </div>
     </footer>
+
+    <!-- Modal for Full Menu -->
+    <div id="menuModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="heading-font text-2xl md:text-3xl font-bold text-gray-800">Full Menu</h3>
+                    <button onclick="closeMenuModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div id="menuContent" class="space-y-6 md:space-y-8">
+                    <!-- Menu will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Set min date for reservation to today
+        const today = new Date().toISOString().split('T')[0];
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            dateInput.min = today;
+            
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dateInput.value = tomorrow.toISOString().split('T')[0];
+        }
+    </script>
 </body>
 </html>
